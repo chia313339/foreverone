@@ -660,12 +660,11 @@ a { color: inherit; }
 @media (max-width: 991px) {
   :root { --header-h: 58px; }
 
-  /* 手機：頂部列隨頁面捲走（底部已有快捷列），節省畫面空間 */
+  /* 手機（依 20261204 手機版封面稿）：不顯示頂部列，封面直接佔滿首屏，聯絡入口放底部 icon 列 */
+  :root { --bar-h: 64px; }
   html { scroll-padding-top: 0; }
-  body { padding-top: 0; }
-  .site-header { position: relative; }
-  .brand img { height: 30px; }
-  .site-nav { display: none; }
+  body { padding-top: 0; padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+  .site-header { display: none; }
 
   .mobile-bar {
     position: fixed;
@@ -675,26 +674,33 @@ a { color: inherit; }
     z-index: 100;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    background: linear-gradient(90deg, #e9ecef, #cfd4dc);
-    box-shadow: 0 -2px 12px rgba(0, 0, 0, .3);
+    background: linear-gradient(180deg, #f1f3f5 0%, #dfe3e8 55%, #bac1cb 100%);
+    box-shadow: 0 -2px 14px rgba(0, 0, 0, .35);
     padding-bottom: env(safe-area-inset-bottom);
   }
 
   .mobile-bar a {
-    padding: 9px 2px 8px;
-    border-left: 1px solid rgba(255, 255, 255, .8);
-    color: var(--brand);
-    font-size: 13px;
+    height: var(--bar-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-left: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: inset 1px 0 0 rgba(120, 132, 150, .25);
+    color: #052754;
+    font-size: 12.5px;
     font-weight: 700;
+    letter-spacing: .04em;
     text-align: center;
     text-decoration: none;
-    line-height: 1.25;
+    line-height: 1.2;
+    white-space: nowrap;
   }
 
-  .mobile-bar a:first-child { border-left: 0; }
-  .mobile-bar small { display: block; font-size: 10px; font-weight: 500; }
-
-  body { padding-bottom: 54px; }
+  .mobile-bar a:first-child { border-left: 0; box-shadow: none; }
+  .mobile-bar a:active { background: rgba(255, 255, 255, .5); }
+  .mobile-bar svg { width: 26px; height: 26px; flex: 0 0 auto; }
 
   .sec-mark { padding-top: 56px; }
   .sec-line { width: 92%; }
@@ -743,6 +749,29 @@ a { color: inherit; }
   }
 
   .footer-strip { display: block; margin-top: 8px; }
+}
+
+/* 手機直式封面：至少填滿「螢幕高度 − 底部列」，多出的空間用封面頂端的深藍補在上方 */
+@media (max-width: 767px) {
+  .hero {
+    min-height: calc(100vh - var(--bar-h));
+    min-height: calc(100svh - var(--bar-h) - env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: #001b42;
+  }
+
+  /* 螢幕比封面瘦高時放大封面填滿高度，但最多放大到 120% 寬（左右各裁約 8%，標題文字不會被切到） */
+  .hero img {
+    width: min(120vw, calc((100svh - var(--bar-h) - env(safe-area-inset-bottom)) * 0.6915));
+    min-width: 100vw;
+    max-width: none;
+    height: auto;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 640px) {

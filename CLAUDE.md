@@ -69,7 +69,10 @@ v2 改為「**照片切圖 + 真實 HTML 文字**」：照片上的文案已從�
 9. **Google Maps**（嵌入地圖，圖釘在「恆ONE」）— 桌機疊在 `footer_bg.webp` 的框位上；手機改 `footer_strip.webp`
 10. 隱私權聲明 Modal（內容不變）
 
-- PC 版導覽列 `position: fixed` 置頂（body 有 `overflow-x:hidden`，sticky 會失效）；手機版頂部列隨頁捲走。
+- PC 版導覽列 `position: fixed` 置頂（body 有 `overflow-x:hidden`，sticky 會失效）。
+- **手機版（2026-12-04，依 `~/Downloads/drive-download-20261204T091113Z-1-001/` 手機版封面稿）**：
+  - ≤991px 不顯示頂部列；底部固定 icon 列 `.mobile-bar`（貴賓專線／粉絲專頁／線上諮詢／地圖導航／立即預約，icon 為內嵌 SVG，高 64px）。
+  - ≤767px 主視覺改直式封面 `hero_m_1080.webp`／`hero_m_1440.webp`（由封面 AI 檔以 `tools/render_ai.swift` 1440px 寬輸出，去掉底部列部分），用 `<picture>` 切換；封面至少填滿「螢幕高 − 底部列」，瘦高螢幕會放大最多 120% 寬（左右各裁約 8%），其餘空間以 `#001b42` 補在上方。
 - 區塊標題（書法字 `char_*.webp` + 線條標題）、`NOW FOREVER ONE` 金色小字皆為 CSS／HTML。
 - 色票：底色 `#0c1b38`、金 `#d6b07a`、送出鈕／電話黃 `#f5d169`、Logo 藍 `#182c71`（定義在 `main.css` `:root`）。
 - 切圖重做方式：`build_v2_assets.py`（不部署）——從設計稿裁切、修補照片上的文字背景（逐列左右取樣內插）、抽出透明數字／Logo、轉 webp；影片用 ffmpeg 1280px／1Mbps 兩段編碼（79MB → 4MB，已去音軌）。
