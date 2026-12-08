@@ -111,6 +111,7 @@ Google Apps Script  ── onFormSubmit 觸發器（表單提交時自動執行�
     | 電話 | `entry.1757153005` |
     | Email | `entry.342666587` |
     | 坪數需求 | `entry.361700726` |
+    | 產業別（2026-12-08 新增，文字欄位） | `entry.610041797` |
     | 備註 | `entry.1326398902` |
   - 改表單欄位時，這裡的 entry ID 必須同步更新。
 - **後端**：Google Apps Script **綁在回覆試算表上**，**不在本 repo**。需從試算表「擴充功能 → Apps Script」編輯／授權。

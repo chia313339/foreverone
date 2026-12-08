@@ -337,6 +337,7 @@ $('#bookingForm').on('submit', function (e) {
         "entry.1757153005": $('#phone').val(),
         "entry.342666587": email,
         "entry.361700726": $('#space').val(),
+        "entry.610041797": $('#industry').val(),   // 產業別
         "entry.1326398902": $('#remark').val(),
     });
 
